@@ -1,0 +1,359 @@
+{
+ "breathing": [
+  {
+   "id": "0ad3052f-58af-4a27-8a61-6db3e5707204",
+   "slug": "box-breathing",
+   "title": "Box breathing",
+   "summary": "Equal-length breathing in, hold, out, hold.",
+   "when_useful": "When you want a steady, predictable rhythm to follow.",
+   "steps": [
+    "Breathe in gently for 4 seconds.",
+    "Hold softly for 4 seconds.",
+    "Breathe out slowly for 4 seconds.",
+    "Hold softly for 4 seconds, then repeat."
+   ],
+   "pattern": {
+    "exhale": 4,
+    "inhale": 4,
+    "hold_in": 4,
+    "hold_out": 4
+   },
+   "default_duration_seconds": 120,
+   "safety_note": "Stop if you feel dizzy, uncomfortable or more distressed, and return to normal breathing."
+  },
+  {
+   "id": "59c3db33-6bc6-4c94-b863-31390285a970",
+   "slug": "four-six-breathing",
+   "title": "4–6 breathing",
+   "summary": "A longer breath out than in.",
+   "when_useful": "When you would like a slower, softer rhythm.",
+   "steps": [
+    "Breathe in gently through your nose for 4 seconds.",
+    "Breathe out slowly for 6 seconds.",
+    "Repeat at a comfortable pace."
+   ],
+   "pattern": {
+    "exhale": 6,
+    "inhale": 4,
+    "hold_in": 0,
+    "hold_out": 0
+   },
+   "default_duration_seconds": 120,
+   "safety_note": "Stop if you feel dizzy, uncomfortable or more distressed, and return to normal breathing."
+  },
+  {
+   "id": "518d1b7e-a467-4766-8507-05066ea8514f",
+   "slug": "paced-breathing",
+   "title": "Paced breathing",
+   "summary": "Even, unhurried breaths following a visual guide.",
+   "when_useful": "When you want something simple to follow with your eyes.",
+   "steps": [
+    "Breathe in for 4 seconds as the circle grows.",
+    "Breathe out for 4 seconds as it shrinks.",
+    "Keep going for as long as it feels comfortable."
+   ],
+   "pattern": {
+    "exhale": 4,
+    "inhale": 4,
+    "hold_in": 0,
+    "hold_out": 0
+   },
+   "default_duration_seconds": 120,
+   "safety_note": "Stop if you feel dizzy, uncomfortable or more distressed, and return to normal breathing."
+  },
+  {
+   "id": "bf7dfb26-2bfa-4afa-8428-10035290a385",
+   "slug": "slow-breathing",
+   "title": "Slow breathing",
+   "summary": "A gentle, slower rhythm for beginners.",
+   "when_useful": "When you are new to breathing exercises and want to start gently.",
+   "steps": [
+    "Breathe in for 5 seconds.",
+    "Breathe out for 5 seconds.",
+    "If it feels like too much, breathe at your own pace."
+   ],
+   "pattern": {
+    "exhale": 5,
+    "inhale": 5,
+    "hold_in": 0,
+    "hold_out": 0
+   },
+   "default_duration_seconds": 120,
+   "safety_note": "Stop if you feel dizzy, uncomfortable or more distressed, and return to normal breathing."
+  }
+ ],
+ "grounding": [
+  {
+   "id": "b244e111-2e26-4be4-8aad-86803fbb124d",
+   "slug": "five-four-three-two-one",
+   "title": "5-4-3-2-1 grounding",
+   "summary": "Use your senses to notice what is around you right now.",
+   "when_useful": "When your mind feels far away or caught up in worry.",
+   "steps": [
+    "Name 5 things you can see.",
+    "Name 4 things you can feel or touch.",
+    "Name 3 things you can hear.",
+    "Name 2 things you can smell.",
+    "Name 1 thing you can taste, or one slow breath."
+   ],
+   "duration_seconds": 180,
+   "safety_note": "If this brings up difficult feelings, you can stop at any time."
+  },
+  {
+   "id": "d2ae0953-e48d-44c7-898a-468a9cb91bb3",
+   "slug": "sensory-grounding",
+   "title": "Sensory grounding",
+   "summary": "Focus on one sense at a time.",
+   "when_useful": "When you want a quick, quiet way to come back to the present.",
+   "steps": [
+    "Pick one sense: sight, sound, touch, smell or taste.",
+    "Notice three details with that sense.",
+    "Take a slow breath and notice how your body feels."
+   ],
+   "duration_seconds": 120,
+   "safety_note": null
+  },
+  {
+   "id": "c3255cd1-cec0-4d67-a6ba-7bcaf9cf3002",
+   "slug": "object-grounding",
+   "title": "Object grounding",
+   "summary": "Look closely at a single object.",
+   "when_useful": "When you have an object nearby and want something simple to focus on.",
+   "steps": [
+    "Pick up or look at a nearby object.",
+    "Notice its colour, shape, texture and weight.",
+    "Describe it to yourself in as much detail as you can."
+   ],
+   "duration_seconds": 120,
+   "safety_note": null
+  },
+  {
+   "id": "ee97dd3c-036e-4ee2-a7d9-52970f43bc1f",
+   "slug": "environment-grounding",
+   "title": "Environment grounding",
+   "summary": "Orient yourself to where you are.",
+   "when_useful": "When you feel unsettled and want to feel anchored in your surroundings.",
+   "steps": [
+    "Look around slowly and name where you are.",
+    "Notice the date and time.",
+    "Name three things in the room that feel steady and safe."
+   ],
+   "duration_seconds": 120,
+   "safety_note": null
+  }
+ ],
+ "wellbeing": [
+  {
+   "id": "c1a300a9-dc68-4f0f-8f26-2375a7d4ca62",
+   "slug": "identify-emotion",
+   "category": "emotional_regulation",
+   "title": "Identify the emotion",
+   "summary": "Name what you are feeling.",
+   "when_useful": "When you are not sure what you are feeling.",
+   "steps": [
+    "Pause and notice your body.",
+    "Try to name the feeling in one or two words.",
+    "It is okay if you are not sure."
+   ],
+   "duration_seconds": 120,
+   "safety_note": null
+  },
+  {
+   "id": "efc2c31a-b7f2-4048-959f-e83929dfcaf8",
+   "slug": "identify-trigger",
+   "category": "emotional_regulation",
+   "title": "Identify the trigger",
+   "summary": "Notice what may have set the feeling off.",
+   "when_useful": "When you want to understand what happened.",
+   "steps": [
+    "Ask: what happened just before I felt this way?",
+    "Write it down without judging yourself."
+   ],
+   "duration_seconds": 180,
+   "safety_note": null
+  },
+  {
+   "id": "a70186b6-d1d5-4c0c-b358-a762dc159d24",
+   "slug": "identify-need",
+   "category": "emotional_regulation",
+   "title": "Identify the need",
+   "summary": "Ask what would help right now.",
+   "when_useful": "When you want to know what you need.",
+   "steps": [
+    "Ask: what do I need right now?",
+    "Rest, company, quiet, movement, information or help?"
+   ],
+   "duration_seconds": 120,
+   "safety_note": null
+  },
+  {
+   "id": "591a202f-c1a6-409c-80e0-a6608607ff4e",
+   "slug": "choose-next-safe-action",
+   "category": "emotional_regulation",
+   "title": "Choose a next safe action",
+   "summary": "Pick one small, safe step.",
+   "when_useful": "When you want a clear next step.",
+   "steps": [
+    "List two or three small things you could do.",
+    "Choose the one that feels safest and kindest.",
+    "Do that one thing."
+   ],
+   "duration_seconds": 180,
+   "safety_note": "If you feel unsafe, use Get help now."
+  },
+  {
+   "id": "0ea447e0-b0b6-497e-928e-b5dff35ea85b",
+   "slug": "progressive-muscle-relaxation",
+   "category": "relaxation",
+   "title": "Progressive muscle relaxation",
+   "summary": "Tense and release muscle groups one at a time.",
+   "when_useful": "When your body feels tight or tense.",
+   "steps": [
+    "Sit or lie comfortably.",
+    "Tense one muscle group gently for a few seconds, such as your hands.",
+    "Release and notice the difference.",
+    "Move on: arms, shoulders, face, stomach, legs, feet."
+   ],
+   "duration_seconds": 600,
+   "safety_note": "Skip any area that is painful or injured. Tense gently, never to the point of pain."
+  },
+  {
+   "id": "f258efc5-a27e-491d-92ac-b417cf4dced9",
+   "slug": "body-scan",
+   "category": "relaxation",
+   "title": "Body scan",
+   "summary": "Move your attention slowly through your body.",
+   "when_useful": "When you want to notice how you are feeling without trying to change it.",
+   "steps": [
+    "Get comfortable and take a slow breath.",
+    "Bring attention to your feet, then slowly move upward.",
+    "Simply notice each area, without judging it.",
+    "Finish with one slow breath."
+   ],
+   "duration_seconds": 600,
+   "safety_note": "If focusing on your body feels uncomfortable, shift your attention to the room around you."
+  },
+  {
+   "id": "8a546ef4-a475-438f-8994-0829429578ae",
+   "slug": "mindfulness-pause",
+   "category": "relaxation",
+   "title": "Mindfulness pause",
+   "summary": "A short pause to notice the present moment.",
+   "when_useful": "When you want a brief break.",
+   "steps": [
+    "Pause what you are doing.",
+    "Notice your breath without changing it.",
+    "When thoughts come, notice them and come back to your breath."
+   ],
+   "duration_seconds": 180,
+   "safety_note": null
+  },
+  {
+   "id": "f12a07df-c317-409c-9603-f4ed91f74de1",
+   "slug": "quiet-timer",
+   "category": "relaxation",
+   "title": "Quiet timer",
+   "summary": "A silent timer for a few quiet minutes.",
+   "when_useful": "When you just want some quiet time.",
+   "steps": [
+    "Choose how long you want.",
+    "Sit comfortably.",
+    "Rest until the timer ends."
+   ],
+   "duration_seconds": 300,
+   "safety_note": null
+  },
+  {
+   "id": "19e53745-84b3-4d5e-a2a6-a3df0b900a69",
+   "slug": "gentle-reset",
+   "category": "relaxation",
+   "title": "Gentle reset",
+   "summary": "Small movements to reset.",
+   "when_useful": "When you have been still or stuck in your head for a while.",
+   "steps": [
+    "Roll your shoulders slowly.",
+    "Stretch your arms or neck gently.",
+    "Drink some water.",
+    "Take a slow breath."
+   ],
+   "duration_seconds": 180,
+   "safety_note": "Move only in ways that feel comfortable for your body."
+  },
+  {
+   "id": "cd6b2646-825c-4998-87e6-6ff2feba6880",
+   "slug": "thought-labelling",
+   "category": "thinking_tool",
+   "title": "Thought labelling",
+   "summary": "Notice a thought and give it a simple label.",
+   "when_useful": "When thoughts feel loud or sticky.",
+   "steps": [
+    "Notice the thought.",
+    "Label it, for example \"worry\", \"planning\" or \"memory\".",
+    "Notice that it is a thought, then return to what you were doing."
+   ],
+   "duration_seconds": 180,
+   "safety_note": null
+  },
+  {
+   "id": "188f3f4d-5cf3-4289-aa18-fbf3b7e21cc3",
+   "slug": "facts-vs-assumptions",
+   "category": "thinking_tool",
+   "title": "Facts vs assumptions",
+   "summary": "Separate what you know from what you are guessing.",
+   "when_useful": "When your mind is jumping to conclusions.",
+   "steps": [
+    "Write the worry down.",
+    "List what you know to be true.",
+    "List what you are assuming.",
+    "Ask: what would I say to a friend?"
+   ],
+   "duration_seconds": 300,
+   "safety_note": null
+  },
+  {
+   "id": "992e7591-cc11-4faf-aa1a-47de6f2c1654",
+   "slug": "worry-postponement",
+   "category": "thinking_tool",
+   "title": "Worry postponement",
+   "summary": "Set aside a time to think about worries later.",
+   "when_useful": "When worries keep interrupting what you are doing.",
+   "steps": [
+    "Write the worry down.",
+    "Choose a short time later today to come back to it.",
+    "Return to what you were doing."
+   ],
+   "duration_seconds": 180,
+   "safety_note": null
+  },
+  {
+   "id": "9aed7f2c-2229-4e57-a42c-6f2dd210e9ad",
+   "slug": "simple-problem-solving",
+   "category": "thinking_tool",
+   "title": "Simple problem solving",
+   "summary": "Break a problem into small next steps.",
+   "when_useful": "When a problem feels too big.",
+   "steps": [
+    "Describe the problem in one sentence.",
+    "List a few possible options.",
+    "Pick one small step you can take today."
+   ],
+   "duration_seconds": 420,
+   "safety_note": null
+  },
+  {
+   "id": "413a0b96-a8a9-4197-b3e4-3bb00c757790",
+   "slug": "reframing-prompts",
+   "category": "thinking_tool",
+   "title": "Reframing prompts",
+   "summary": "Questions to look at a situation from another angle.",
+   "when_useful": "When you feel stuck on one way of seeing things.",
+   "steps": [
+    "What is another way to see this?",
+    "What would I say to a friend in this situation?",
+    "What is one small thing within my control?"
+   ],
+   "duration_seconds": 300,
+   "safety_note": null
+  }
+ ]
+}

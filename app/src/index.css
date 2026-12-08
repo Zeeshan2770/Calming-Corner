@@ -1,0 +1,363 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------
+   Design tokens. Values are space-separated RGB so Tailwind can
+   apply alpha (bg-accent/20). Dark is the default theme.
+   --------------------------------------------------------------- */
+/* ---------------------------------------------------------------
+   Design tokens. Values are space-separated RGB so Tailwind can
+   apply alpha (bg-accent/20). Dark is the default theme.
+
+   Palette: deep midnight navy, muted indigo, soft lavender,
+   atmospheric blue, subtle violet, warm off-white, gentle grey.
+   --------------------------------------------------------------- */
+:root {
+  --bg: 9 12 30; --surface: 17 22 48; --surface-2: 28 34 70;
+  --line: 44 52 96; --line-strong: 110 120 172;
+  --ink: 243 240 234; --muted: 178 186 214;
+  --accent: 186 174 252; --accent-ink: 19 15 50;
+  --good: 150 208 184; --warn: 240 200 130; --danger: 255 150 150;
+  --glow: 160 148 240;
+  /* supporting hues: used for light and depth, never as flat fills */
+  --indigo: 84 92 204; --violet: 140 110 228; --sky: 112 160 236;
+  /* glass */
+  --glass-tint: 150 160 255; --glass-edge: 196 204 255; --glass-hi: 255 255 255; --shadow-rgb: 2 4 16;
+  --radius-card: 1.125rem; --radius-field: 0.875rem;
+  --shadow-soft: 0 1px 2px rgb(var(--shadow-rgb) / 0.3), 0 16px 36px -22px rgb(var(--shadow-rgb) / 0.7);
+  --shadow-float: 0 2px 4px rgb(var(--shadow-rgb) / 0.3), 0 30px 60px -28px rgb(var(--shadow-rgb) / 0.85);
+  --surface-glass: rgb(var(--bg) / 0.7);
+  --ease-calm: cubic-bezier(.4, 0, .2, 1);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --dur-calm: 600ms;
+  --lh-body: 1.65;
+  --font-display: 'Manrope Variable', 'Inter Variable', Inter, system-ui, sans-serif;
+  color-scheme: dark;
+  font-size: 100%;
+}
+
+/* light: warm off-white, midnight ink, lavender-tinted glass (accent darkened for contrast) */
+:root[data-theme='light'] {
+  --bg: 247 245 241; --surface: 255 255 255; --surface-2: 237 235 247;
+  --line: 224 221 234; --line-strong: 118 116 146;
+  --ink: 22 26 52; --muted: 78 84 112;
+  --accent: 84 68 188; --accent-ink: 255 255 255;
+  --good: 38 104 76; --warn: 140 84 6; --danger: 172 38 38;
+  --glow: 120 100 224;
+  --indigo: 98 104 214; --violet: 150 120 232; --sky: 120 168 240;
+  --glass-tint: 255 255 255; --glass-edge: 80 70 160; --glass-hi: 255 255 255; --shadow-rgb: 52 44 110;
+  --shadow-soft: 0 1px 2px rgb(var(--shadow-rgb) / 0.08), 0 16px 34px -22px rgb(var(--shadow-rgb) / 0.34);
+  --shadow-float: 0 2px 4px rgb(var(--shadow-rgb) / 0.08), 0 30px 56px -28px rgb(var(--shadow-rgb) / 0.42);
+  --surface-glass: rgb(var(--bg) / 0.78);
+  color-scheme: light;
+}
+
+/* If JavaScript has not set data-theme yet, follow the system setting so there is no wrong-theme flash. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: 247 245 241; --surface: 255 255 255; --surface-2: 237 235 247;
+    --line: 224 221 234; --line-strong: 118 116 146;
+    --ink: 22 26 52; --muted: 78 84 112;
+    --accent: 84 68 188; --accent-ink: 255 255 255;
+    --good: 38 104 76; --warn: 140 84 6; --danger: 172 38 38;
+    --glow: 120 100 224;
+    --indigo: 98 104 214; --violet: 150 120 232; --sky: 120 168 240;
+    --glass-tint: 255 255 255; --glass-edge: 80 70 160; --glass-hi: 255 255 255; --shadow-rgb: 52 44 110;
+    --shadow-soft: 0 1px 2px rgb(var(--shadow-rgb) / 0.08), 0 16px 34px -22px rgb(var(--shadow-rgb) / 0.34);
+    --shadow-float: 0 2px 4px rgb(var(--shadow-rgb) / 0.08), 0 30px 56px -28px rgb(var(--shadow-rgb) / 0.42);
+    --surface-glass: rgb(var(--bg) / 0.78);
+    color-scheme: light;
+  }
+}
+
+/* high contrast wins over either theme */
+:root[data-contrast='high'] {
+  --bg: 0 0 0; --surface: 10 10 10; --surface-2: 24 24 24; --line: 255 255 255; --line-strong: 255 255 255;
+  --ink: 255 255 255; --muted: 235 235 235; --accent: 255 235 120; --accent-ink: 0 0 0;
+  --good: 140 255 170; --warn: 255 220 120; --danger: 255 160 160; --glow: 255 235 120;
+  --shadow-soft: none; --shadow-float: none; --surface-glass: rgb(0 0 0);
+  color-scheme: dark;
+}
+:root[data-text='large'] { font-size: 120%; }
+
+/* ---------------- base ---------------- */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg text-ink font-sans antialiased; line-height: var(--lh-body); }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+  h1 { line-height: 1.12; letter-spacing: -0.028em; } h2 { line-height: 1.22; } h3, h4 { line-height: 1.35; }
+  p, li { text-wrap: pretty; }
+  ::selection { background: rgb(var(--accent) / 0.35); }
+  html { background: rgb(var(--bg)); }
+}
+:focus-visible { outline: 3px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
+:root[data-contrast='high'] :focus-visible { outline-color: rgb(var(--ink)); }
+
+/* ---------------------------------------------------------------
+   Glass system. Three levels, each used for a purpose:
+   light  = secondary panels      medium = interactive cards
+   deep   = navigation, dialogs and other floating elements
+   Alpha values live in tokens so light and dark can each be tuned.
+   --------------------------------------------------------------- */
+:root {
+  --gl1: .07; --gl2: .03; --gm1: .11; --gm2: .05; --gd1: .17; --gd2: .08;
+  --ge-l: .11; --ge-m: .15; --ge-d: .2; --gh: .12; --amb: 1;
+}
+:root[data-theme='light'] {
+  --gl1: .6; --gl2: .42; --gm1: .76; --gm2: .54; --gd1: .86; --gd2: .7;
+  --ge-l: .1; --ge-m: .12; --ge-d: .16; --gh: 1; --amb: .6;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --gl1: .6; --gl2: .42; --gm1: .76; --gm2: .54; --gd1: .86; --gd2: .7;
+    --ge-l: .1; --ge-m: .12; --ge-d: .16; --gh: 1; --amb: .6;
+  }
+}
+
+@layer components {
+.glass {
+  position: relative; isolation: isolate;
+  background: linear-gradient(152deg, rgb(var(--glass-tint) / var(--ga1)) 0%, rgb(var(--glass-tint) / var(--ga2)) 100%);
+  -webkit-backdrop-filter: blur(var(--gb)) saturate(1.35); backdrop-filter: blur(var(--gb)) saturate(1.35);
+  border: 1px solid rgb(var(--glass-edge) / var(--ge));
+  box-shadow: inset 0 1px 0 rgb(var(--glass-hi) / var(--gh)), var(--shadow-soft);
+}
+.glass-light  { --ga1: var(--gl1); --ga2: var(--gl2); --gb: 10px; --ge: var(--ge-l); }
+.glass-medium { --ga1: var(--gm1); --ga2: var(--gm2); --gb: 18px; --ge: var(--ge-m); }
+.glass-deep   { --ga1: var(--gd1); --ga2: var(--gd2); --gb: 28px; --ge: var(--ge-d); box-shadow: inset 0 1px 0 rgb(var(--glass-hi) / var(--gh)), var(--shadow-float); }
+}
+
+/* Where blur is unavailable, unwanted, or would hurt legibility, glass becomes a solid surface. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgb(var(--surface) / .94); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: rgb(var(--surface)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ambient { display: none; }
+}
+:root[data-contrast='high'] .glass { background: rgb(var(--surface)); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-color: rgb(var(--line)); }
+
+/* Interactive glass: lifts slightly and follows the pointer with a soft spotlight (hover-capable devices only). */
+.glass-lift { transition: transform .35s var(--ease-out), border-color .3s, box-shadow .35s; }
+.glass-lift::before, .glass-spot::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgb(var(--glow) / .2), transparent 65%);
+}
+@media (hover: hover) {
+  .glass-lift:hover, .glass-lift:focus-within { transform: translateY(-3px); border-color: rgb(var(--accent) / .5); box-shadow: inset 0 1px 0 rgb(var(--glass-hi) / var(--gh)), var(--shadow-float), 0 0 0 1px rgb(var(--accent) / .12); }
+  .glass-lift:hover::before, .glass-spot:hover::before, .glass-spot:focus-within::before { opacity: 1; }
+}
+
+/* ---------------- ambient background ---------------- */
+/* Base atmosphere (static) plus three slow light sources (transform-only animation, GPU friendly). */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(70rem 40rem at 50% -12%, rgb(var(--indigo) / .22), transparent 62%),
+    radial-gradient(50rem 34rem at 108% 18%, rgb(var(--violet) / .12), transparent 62%),
+    linear-gradient(180deg, transparent 55%, rgb(var(--sky) / .06) 100%);
+}
+:root[data-theme='light'] body::before { opacity: .7; }
+.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: layout paint; opacity: var(--amb); }
+.ambient__layer { position: absolute; inset: 0; will-change: transform; }
+.ambient__blob { position: absolute; border-radius: 50%; will-change: transform; }
+.ambient__blob--a { width: 62vmax; height: 62vmax; left: -20vmax; top: -30vmax; background: radial-gradient(closest-side, rgb(var(--indigo) / .55), transparent); animation: drift-a 52s ease-in-out infinite alternate; }
+.ambient__blob--b { width: 54vmax; height: 54vmax; right: -24vmax; top: 6vh; background: radial-gradient(closest-side, rgb(var(--violet) / .34), transparent); animation: drift-b 64s ease-in-out infinite alternate; }
+.ambient__blob--c { width: 58vmax; height: 58vmax; left: 18vw; bottom: -40vmax; background: radial-gradient(closest-side, rgb(var(--sky) / .24), transparent); animation: drift-c 76s ease-in-out infinite alternate; }
+:root[data-contrast='high'] .ambient, :root[data-contrast='high'] body::before { display: none; }
+@keyframes drift-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(9vmax, 6vmax, 0) scale(1.1); } }
+@keyframes drift-b { from { transform: translate3d(0, 0, 0) scale(1.05); } to { transform: translate3d(-8vmax, 9vmax, 0) scale(.95); } }
+@keyframes drift-c { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-10vmax, -5vmax, 0) scale(1.12); } }
+
+/* ---------------- buttons ---------------- */
+.btn {
+  position: relative; isolation: isolate; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform .3s var(--ease-out), box-shadow .35s, background-color .25s, border-color .25s, filter .25s, color .2s;
+}
+.btn > svg { transition: translate .3s var(--ease-out); }
+@media (hover: hover) {
+  .btn:hover > svg:last-child:not(:first-child) { translate: 3px 0; }
+  [dir='rtl'] .btn:hover > svg:last-child:not(:first-child) { translate: -3px 0; }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+}
+.btn:active:not(:disabled) { transform: translateY(0) scale(.985); transition-duration: .08s; }
+.btn-primary {
+  color: rgb(var(--accent-ink));
+  background-color: rgb(var(--accent));
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .22), rgb(255 255 255 / 0) 55%), linear-gradient(120deg, rgb(var(--accent)), color-mix(in srgb, rgb(var(--accent)) 78%, rgb(var(--sky))));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), 0 10px 26px -12px rgb(var(--glow) / .8);
+}
+.btn-primary:hover:not(:disabled) { box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 14px 32px -10px rgb(var(--glow) / .95); }
+.btn-support {
+  color: rgb(var(--bg)); background-color: rgb(var(--good));
+  background-image: linear-gradient(180deg, rgb(255 255 255 / .2), rgb(255 255 255 / 0) 55%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 10px 26px -14px rgb(var(--good) / .9);
+}
+.btn-support:hover:not(:disabled) { box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 14px 30px -12px rgb(var(--good) / 1); }
+.btn-danger { color: rgb(var(--bg)); background-color: rgb(var(--danger)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 10px 24px -14px rgb(var(--danger) / .9); }
+.btn-secondary {
+  color: rgb(var(--ink));
+  background: linear-gradient(152deg, rgb(var(--glass-tint) / calc(var(--gm1) * .8)), rgb(var(--glass-tint) / calc(var(--gm2) * .8)));
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgb(var(--line-strong) / .65);
+  box-shadow: inset 0 1px 0 rgb(var(--glass-hi) / calc(var(--gh) * .8));
+}
+.btn-secondary:hover:not(:disabled) { border-color: rgb(var(--accent) / .7); background-color: rgb(var(--accent) / .08); }
+.btn-ghost { color: rgb(var(--ink)); }
+.btn-ghost:hover:not(:disabled) { background: rgb(var(--glass-tint) / .12); }
+:root[data-theme='light'] .btn-ghost:hover:not(:disabled) { background: rgb(var(--accent) / .08); }
+.btn-quiet { color: rgb(var(--muted)); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgb(var(--line-strong)); }
+.btn-quiet:hover:not(:disabled) { color: rgb(var(--ink)); }
+:root[data-contrast='high'] .btn { box-shadow: none !important; background-image: none !important; }
+:root[data-contrast='high'] .btn-secondary { border-color: rgb(var(--ink)); }
+
+/* ---------------- form fields ---------------- */
+@layer components {
+.field {
+  width: 100%; border-radius: var(--radius-field); color: inherit;
+  background: rgb(var(--bg) / .55); border: 1px solid rgb(var(--line-strong) / .7);
+  box-shadow: inset 0 1px 2px rgb(var(--shadow-rgb) / .18);
+  transition: border-color .2s, box-shadow .3s, background-color .2s;
+}
+.field:hover { border-color: rgb(var(--line-strong)); }
+.field:focus-visible { border-color: rgb(var(--accent)); background: rgb(var(--bg) / .8); box-shadow: 0 0 0 4px rgb(var(--accent) / .18); }
+.field[aria-invalid='true'] { border-color: rgb(var(--danger)); }
+.field::placeholder { color: rgb(var(--muted) / .8); }
+select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .9rem center; padding-inline-end: 2.4rem; }
+:root[dir='rtl'] select.field, [dir='rtl'] select.field { background-position: left .9rem center; }
+}
+
+/* ---------------- raw form controls: one look everywhere ---------------- */
+/* Many screens use plain <select>/<input> with utility classes. This brings them onto the same field style as <Input>. */
+:is(select, textarea, input):not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='hidden']):not([type='submit']):not([type='button']):not([type='color']) {
+  border-radius: var(--radius-field); color: inherit; border-width: 1px; border-style: solid;
+  background-color: rgb(var(--bg) / .55); border-color: rgb(var(--line-strong) / .7);
+  box-shadow: inset 0 1px 2px rgb(var(--shadow-rgb) / .18);
+  transition: border-color .2s, box-shadow .3s, background-color .2s;
+}
+:is(select, textarea, input):not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='hidden']):not([type='submit']):not([type='button']):not([type='color']):hover { border-color: rgb(var(--line-strong)); }
+:is(select, textarea, input):not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='hidden']):not([type='submit']):not([type='button']):not([type='color']):focus-visible { border-color: rgb(var(--accent)); background-color: rgb(var(--bg) / .8); box-shadow: 0 0 0 4px rgb(var(--accent) / .18); }
+:is(select, textarea, input):disabled { opacity: .55; cursor: not-allowed; }
+select:not(.field) { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .9rem center; padding-inline-end: 2.4rem; }
+[dir='rtl'] select:not(.field) { background-position: left .9rem center; }
+input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color: rgb(var(--accent)); }
+
+/* Cards wrapped in links lift and glow on hover without each page repeating the classes. */
+.glass { transition: transform .35s var(--ease-out), border-color .3s, box-shadow .35s; }
+@media (hover: hover) {
+  a:hover > .glass.rounded-card:not(.glass-lift) { transform: translateY(-2px); border-color: rgb(var(--accent) / .5); }
+}
+
+/* ---------------- modal (native dialog) ---------------- */
+.modal {
+  background: linear-gradient(152deg, rgb(var(--surface) / .9), rgb(var(--surface-2) / .86));
+  -webkit-backdrop-filter: blur(26px) saturate(1.3); backdrop-filter: blur(26px) saturate(1.3);
+  border: 1px solid rgb(var(--glass-edge) / .22);
+  box-shadow: inset 0 1px 0 rgb(var(--glass-hi) / var(--gh)), var(--shadow-float);
+}
+.modal::backdrop { background: rgb(var(--bg) / .6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.modal[open] { animation: modal-in .34s var(--ease-out) both; }
+.modal[open]::backdrop { animation: fade-in .3s ease both; }
+:root[data-contrast='high'] .modal { background: rgb(var(--surface)); }
+@keyframes shake { 0%,100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+.shake { animation: shake .45s var(--ease-out); }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.pop { animation: pop .4s var(--ease-out) both; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(.975); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------------- loading ---------------- */
+.skeleton {
+  background-color: rgb(var(--surface-2)); background-image: linear-gradient(100deg, transparent 30%, rgb(var(--glass-tint) / .14) 50%, transparent 70%);
+  background-size: 220% 100%; animation: shimmer 2s linear infinite;
+}
+@keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.calm-loader { position: relative; width: 3.25rem; height: 3.25rem; }
+.calm-loader::before, .calm-loader::after { content: ''; position: absolute; inset: 0; border-radius: 50%; }
+.calm-loader::before { background: radial-gradient(circle at 35% 30%, rgb(var(--accent) / .9), rgb(var(--indigo) / .55) 70%); animation: orb-breathe 3.6s ease-in-out infinite; }
+.calm-loader::after { border: 1px solid rgb(var(--accent) / .55); animation: ring-out 3.6s ease-out infinite; }
+@keyframes ring-out { from { transform: scale(1); opacity: .8; } to { transform: scale(1.9); opacity: 0; } }
+
+/* ---------------- motion primitives ---------------- */
+/* One orchestrated entrance (hero) and a light scroll reveal. Both are transform + opacity only. */
+.rise { animation: rise .95s var(--ease-out) both; animation-delay: var(--d, 0ms); }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+.reveal { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); transition-delay: var(--d, 0ms); }
+.reveal[data-in='true'] { opacity: 1; transform: none; }
+.float-a { animation: float-a 9s ease-in-out infinite alternate; }
+.float-b { animation: float-b 11s ease-in-out infinite alternate; }
+.float-c { animation: float-a 13s ease-in-out -4s infinite alternate; }
+@keyframes float-a { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -12px, 0); } }
+@keyframes float-b { from { transform: translate3d(0, -6px, 0); } to { transform: translate3d(0, 10px, 0); } }
+@keyframes orb-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes ring-turn { to { transform: rotate(360deg); } }
+@keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: .9; } }
+.orb-breathe { animation: orb-breathe 9s ease-in-out infinite; }
+.ring-turn { animation: ring-turn 140s linear infinite; }
+.twinkle { animation: twinkle 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+
+/* Scrollbars: quiet, tinted to the theme. */
+html { scrollbar-color: rgb(var(--line-strong) / .6) transparent; }
+
+
+/* ---------------- helpers ---------------- */
+.measure { max-width: 65ch; }
+.page-enter { animation: page-enter 280ms var(--ease-calm) both; }
+/* Slide only, no fade: text is always fully opaque, so contrast tools and people never see half-transparent text. */
+@keyframes page-enter { from { transform: translateY(6px); } to { transform: none; } }
+
+/* ---------------- motion: system setting OR the in-app switch ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .page-enter { animation: none; }
+  .rise { animation: none; }
+  .reveal { opacity: 1; transform: none; }
+  .ambient__blob, .float-a, .float-b, .float-c, .orb-breathe, .ring-turn, .twinkle, .skeleton, .calm-loader::before, .calm-loader::after { animation: none !important; }
+}
+:root[data-motion='reduced'] *, :root[data-motion='reduced'] *::before, :root[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+}
+:root[data-motion='reduced'] .page-enter, :root[data-motion='reduced'] .rise { animation: none; }
+:root[data-motion='reduced'] .reveal { opacity: 1; transform: none; }
+:root[data-motion='reduced'] :is(.ambient__blob, .float-a, .float-b, .float-c, .orb-breathe, .ring-turn, .twinkle, .skeleton, .calm-loader::before, .calm-loader::after) { animation: none !important; }
+
+/* ---------------- immersive breathing view ---------------- */
+dialog::backdrop { background: rgb(var(--bg)); }
+.modal::backdrop { background: rgb(var(--bg) / .6); }
+.immersive-bg {
+  background:
+    radial-gradient(70rem 42rem at 50% -8%, rgb(var(--indigo) / 0.3), transparent 65%),
+    radial-gradient(46rem 30rem at 85% 105%, rgb(var(--violet) / 0.16), transparent 65%),
+    radial-gradient(40rem 26rem at 10% 100%, rgb(var(--sky) / 0.12), transparent 65%),
+    rgb(var(--bg));
+}
+:root[data-contrast='high'] .immersive-bg { background: rgb(var(--bg)); }
+
+/* ---------------- privacy screen (optional setting) ---------------- */
+/* Dialogs sit in the browser's top layer, so a filter on #root does not reach them. They need their own rule. */
+html[data-privacy='blur'] #root, html[data-privacy='blur'] dialog[open] { filter: blur(28px) saturate(0.5); transition: none !important; }
+
+/* ---------------- navigation helpers ---------------- */
+/* Keep keyboard focus clear of the sticky header and the phone bottom bar (WCAG 2.2 "focus not obscured"). */
+html { scroll-padding-top: 6rem; }
+@media (max-width: 767px) { html { scroll-padding-bottom: 6.5rem; } }
+/* While a form field is being typed in, hide the bottom bar so it never sits over the field or the on-screen keyboard. */
+body:has(input:focus, textarea:focus, select:focus) .bottom-nav { display: none; }
+
+/* ---------------- focus mode (journal) ---------------- */
+/* Hides menus and the footer while writing. The header keeps Get help and Leave quickly, and nothing else is removed. */
+html[data-focus='on'] header nav[aria-label], html[data-focus='on'] footer, html[data-focus='on'] .bottom-nav { display: none; }
+
+/* ---------------- page transitions (View Transitions API; browsers without it simply navigate) ---------------- */
+header { view-transition-name: site-header; }
+.bottom-nav { view-transition-name: site-bottom; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: vt-out .25s var(--ease-calm) both; }
+  ::view-transition-new(root) { animation: vt-in .5s var(--ease-out) both; }
+}
+@keyframes vt-out { to { opacity: 0; transform: translateY(-6px) scale(.995); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+:root[data-motion='reduced']::view-transition-group(*), :root[data-motion='reduced']::view-transition-old(*), :root[data-motion='reduced']::view-transition-new(*) { animation: none !important; }

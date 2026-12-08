@@ -1,0 +1,31 @@
+export default {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        bg: 'rgb(var(--bg) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        'surface-2': 'rgb(var(--surface-2) / <alpha-value>)',
+        line: 'rgb(var(--line) / <alpha-value>)',
+        'line-strong': 'rgb(var(--line-strong) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        muted: 'rgb(var(--muted) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
+        'accent-ink': 'rgb(var(--accent-ink) / <alpha-value>)',
+        good: 'rgb(var(--good) / <alpha-value>)',
+        warn: 'rgb(var(--warn) / <alpha-value>)',
+        danger: 'rgb(var(--danger) / <alpha-value>)',
+        glow: 'rgb(var(--glow) / <alpha-value>)',
+        indigo: 'rgb(var(--indigo) / <alpha-value>)',
+        violet: 'rgb(var(--violet) / <alpha-value>)',
+        sky: 'rgb(var(--sky) / <alpha-value>)',
+      },
+      borderRadius: { card: 'var(--radius-card)', field: 'var(--radius-field)' },
+      boxShadow: { soft: 'var(--shadow-soft)', float: 'var(--shadow-float)' },
+      transitionTimingFunction: { calm: 'var(--ease-calm)', out: 'var(--ease-out)' },
+      transitionDuration: { calm: 'var(--dur-calm)' },
+      backgroundColor: { glass: 'var(--surface-glass)' },
+      fontFamily: { display: ['var(--font-display)'], sans: ['"Inter Variable"', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'] },
+    },
+  },
+}

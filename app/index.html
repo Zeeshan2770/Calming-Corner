@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      /* Apply saved display preferences before first paint so there is no wrong-theme flash. */
+      (function () {
+        try {
+          var p = JSON.parse(localStorage.getItem('sh-prefs') || '{}'), d = document.documentElement;
+          var t = ['dark', 'light', 'system'].indexOf(p.theme) > -1 ? p.theme : 'system';
+          d.dataset.themePref = t;
+          d.dataset.theme = t === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : t;
+          if (p.contrast === 'high') d.dataset.contrast = 'high';
+          if (p.text === 'large') d.dataset.text = 'large';
+          if (p.motion === 'reduced') d.dataset.motion = 'reduced';
+          if (p.neutralTitle === true) document.title = 'Notes';
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="description" content="Calming Corner: a safe place to pause, breathe, connect, and keep going." />
+    <meta name="google-site-verification" content="UmZz0wfUIE-mJdSG4WPPT52jHgiYopCbN_pltoKsWz8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0f1424" />
+    <title>Calming Corner</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
